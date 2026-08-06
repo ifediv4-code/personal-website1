@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Respect users who've asked their system to reduce motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    background-color: #ffffff;
+  }
+
+  ::selection {
+    background: rgba(201, 162, 39, 0.25);
+    color: #1a1a1a;
+  }
+
+  /* Visible keyboard focus everywhere -- accessibility floor. */
+  :focus-visible {
+    outline: 2px solid #b8892e;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Slim, unobtrusive scrollbar that matches the light theme. */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #ffffff;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #e8e4da;
+    border-radius: 999px;
+    border: 2px solid #ffffff;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #d8d2c4;
+  }
+}
+
+@layer components {
+  /* Glassmorphism surface used for nav, cards-on-image, and modals. */
+  .glass {
+    @apply bg-white/70 backdrop-blur-xl border border-black/[0.06];
+  }
+
+  .glass-strong {
+    @apply bg-white/80 backdrop-blur-2xl border border-black/[0.08];
+  }
+
+  /* Reusable eyebrow label style: mono, uppercase, letter-spaced. */
+  .eyebrow {
+    @apply font-mono text-xs uppercase tracking-[0.2em] text-signal;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-6 sm:px-8 lg:px-10;
+  }
+
+  .text-gradient {
+    @apply bg-signal-gradient bg-clip-text text-transparent;
+  }
+}
